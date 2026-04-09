@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top 5 · Design Thinking en Educación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1F3A5F;
+      --teal:   #4FB3BF;
+      --light:  #E8F1F2;
+      --white:  #ffffff;
+      --radius: 16px;
+    }
+
+    /* ── PAGE ── */
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 48px 16px 32px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 28px;
+      max-width: 720px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 12px 60px rgba(31,58,95,.13), 0 2px 8px rgba(79,179,191,.08);
+    }
+
+    /* ── HEADER ── */
+    .card-header {
+      background: var(--navy);
+      padding: 44px 48px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(79,179,191,.18);
+    }
+    .card-header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 30px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(79,179,191,.10);
+    }
+    .label-tag {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .card-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--white);
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+    .card-header h1 span { color: var(--teal); }
+    .header-sub {
+      margin-top: 10px;
+      color: rgba(232,241,242,.65);
+      font-size: 14px;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── LIST ── */
+    .infographic-list {
+      list-style: none;
+      padding: 12px 0 8px;
+    }
+
+    /* ── ITEM ── */
+    .infographic-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 28px 48px;
+      position: relative;
+      cursor: default;
+      transition: background .35s ease;
+    }
+    .infographic-list li + li {
+      border-top: 1px solid rgba(31,58,95,.07);
+    }
+    .infographic-list li:hover {
+      background: rgba(79,179,191,.05);
+    }
+
+    /* ── ICON COLUMN ── */
+    .icon-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+    }
+
+    /* Two-semicircle split background */
+    .icon-wrap::before,
+    .icon-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      transition: transform .5s cubic-bezier(.34,1.56,.64,1),
+                  opacity .4s ease;
+    }
+    /* Left semicircle – always visible */
+    .icon-wrap::before {
+      background: linear-gradient(135deg, var(--teal), #2e9aa5);
+      clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+      opacity: .22;
+    }
+    /* Right semicircle – rotates on hover */
+    .icon-wrap::after {
+      background: linear-gradient(135deg, var(--teal), #2e9aa5);
+      clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+      opacity: .22;
+      transform: rotate(0deg);
+      transform-origin: 50% 50%;
+    }
+    li:hover .icon-wrap::before,
+    li:hover .icon-wrap::after {
+      opacity: 1;
+      background: linear-gradient(135deg, var(--teal) 0%, #1a9aaa 100%);
+      clip-path: none; /* full circle on hover */
+    }
+    li:hover .icon-wrap::after {
+      transform: rotate(180deg);
+    }
+
+    /* Number badge */
+    .item-number {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: background .3s;
+    }
+    li:hover .item-number { background: var(--teal); }
+
+    .icon-emoji {
+      position: relative;
+      z-index: 1;
+      font-size: 26px;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,.10));
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    li:hover .icon-emoji {
+      transform: scale(1.18);
+    }
+
+    /* ── TEXT COLUMN ── */
+    .text-col {
+      flex: 1;
+      padding-top: 4px;
+    }
+
+    /* Title with animated wave underline */
+    .item-title {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .item-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='4'%3E%3Cpath d='M0 2 Q5 0 10 2 Q15 4 20 2 Q25 0 30 2 Q35 4 40 2' stroke='%234FB3BF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 40px 4px;
+      background-position: 0 0;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    li:hover .item-title::after {
+      opacity: 1;
+      animation: waveMove 1s linear infinite;
+    }
+    @keyframes waveMove {
+      from { background-position: 0 0; }
+      to   { background-position: 40px 0; }
+    }
+
+    .item-desc {
+      font-size: .875rem;
+      font-weight: 300;
+      color: #4a5568;
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    /* ── DIVIDER LINE between items ── */
+    .infographic-list li::after {
+      content: none; /* using border-top on li instead */
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 20px 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      align-items: flex-start;
+    }
+    .footer-source, .footer-credit {
+      font-size: 11px;
+      color: rgba(232,241,242,.65);
+      line-height: 1.6;
+    }
+    .footer-source strong, .footer-credit strong {
+      color: var(--teal);
+      font-weight: 500;
+    }
+    .footer-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(79,179,191,.3);
+      align-self: center;
+    }
+
+    /* ── ENTRY ANIMATION ── */
+    .infographic-list li {
+      opacity: 0;
+      transform: translateX(-18px);
+      animation: slideIn .5s ease forwards;
+    }
+    .infographic-list li:nth-child(1) { animation-delay: .1s; }
+    .infographic-list li:nth-child(2) { animation-delay: .22s; }
+    .infographic-list li:nth-child(3) { animation-delay: .34s; }
+    .infographic-list li:nth-child(4) { animation-delay: .46s; }
+    .infographic-list li:nth-child(5) { animation-delay: .58s; }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      .card-header, .infographic-list li, footer { padding-left: 24px; padding-right: 24px; }
+      .icon-wrap { width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<article class="card">
+
+  <!-- HEADER -->
+  <header class="card-header">
+    <div class="label-tag">Top 5</div>
+    <h1>Beneficios del<br><span>Design Thinking</span><br>en Educación</h1>
+    <p class="header-sub">Metodología activa de enseñanza en educación superior</p>
+  </header>
+
+  <!-- LIST -->
+  <ul class="infographic-list">
+
+    <!-- 1 -->
+    <li>
+      <div class="icon-wrap">
+        <div class="item-number">1</div>
+        <div class="icon-emoji">🎯</div>
+      </div>
+      <div class="text-col">
+        <h2 class="item-title">Aprendizaje centrado en el estudiante</h2>
+        <p class="item-desc">El Design Thinking se enfoca en las necesidades y experiencias del estudiante para crear aprendizajes más significativos.</p>
+      </div>
+    </li>
+
+    <!-- 2 -->
+    <li>
+      <div class="icon-wrap">
+        <div class="item-number">2</div>
+        <div class="icon-emoji">💡</div>
+      </div>
+      <div class="text-col">
+        <h2 class="item-title">Creatividad e innovación</h2>
+        <p class="item-desc">Fomenta la generación de ideas innovadoras y soluciones creativas a problemas complejos.</p>
+      </div>
+    </li>
+
+    <!-- 3 -->
+    <li>
+      <div class="icon-wrap">
+        <div class="item-number">3</div>
+        <div class="icon-emoji">🤝</div>
+      </div>
+      <div class="text-col">
+        <h2 class="item-title">Trabajo colaborativo</h2>
+        <p class="item-desc">Promueve la colaboración interdisciplinaria y el trabajo en equipo para alcanzar metas compartidas.</p>
+      </div>
+    </li>
+
+    <!-- 4 -->
+    <li>
+      <div class="icon-wrap">
+        <div class="item-number">4</div>
+        <div class="icon-emoji">🧪</div>
+      </div>
+      <div class="text-col">
+        <h2 class="item-title">Aprendizaje mediante la experimentación</h2>
+        <p class="item-desc">Los estudiantes aprenden creando prototipos, probando ideas y mejorando soluciones mediante la retroalimentación.</p>
+      </div>
+    </li>
+
+    <!-- 5 -->
+    <li>
+      <div class="icon-wrap">
+        <div class="item-number">5</div>
+        <div class="icon-emoji">🔍</div>
+      </div>
+      <div class="text-col">
+        <h2 class="item-title">Pensamiento crítico y resolución de problemas</h2>
+        <p class="item-desc">Permite analizar problemas desde diferentes perspectivas y desarrollar soluciones efectivas y sostenibles.</p>
+      </div>
+    </li>
+
+  </ul>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-source">
+      <strong>Fuente:</strong> Design thinking as an active teaching methodology in higher education<br>
+      DOI: 10.3389/feduc.2025.1462938
+    </p>
+    <div class="footer-divider"></div>
+    <p class="footer-credit">
+      <strong>Diseñado por:</strong><br>Isabel Thibeault Gutarra
+    </p>
+  </footer>
+
+</article>
+
+</body>
+</html>
